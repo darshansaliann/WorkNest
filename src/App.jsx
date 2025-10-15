@@ -1,28 +1,44 @@
-import React, { useEffect, useState } from 'react'
-import Taskform from './Components/Taskform'
-import Tasklist from './Components/Tasklist'
-import Progresstracker from './Components/Progresstracker'
+import Taskform from './components/TaskForm'
+import Tasklist from './Components/Tasklist';
+import Progresstracker from './Components/Progresstracker';
+import { useEffect, useState } from 'react';
+import './Style.css'
 
 export default function App() {
-  const [tasks, settasks] = useState([]);
-
+  const [tasks, setTasks] = useState([]);
   useEffect(() => {
-    localStorage.setItem("tasks", JSON.stringify(tasks));
-  })
-
+    localStorage.setItem("tasks", JSON.stringify(tasks))
+  });
   const addTask = (task) => {
-    settasks([...tasks,task]);
+    setTasks([...tasks, task])
   }
+  const updateTask = (updatedTask, index) => {
+    const newtask = [...tasks];
+    newtask[index] = updatedTask;
+    setTasks(newtask);
+  }
+  const deleteTask = (index) => {
+    setTasks(tasks.filter((_, i) => i != index))
+  }
+
+  const clearTasks = () => {
+    setTasks([]);
+  }
+
   return (
-    <div>
-      <h1>Work Nest</h1>
-      <p>Your friendly Task Manager</p>
+    <div className='App'>
+      <header>
+        <h1 className='title'>WorkNest</h1>
+        <p className='tag'>Your friendly Task Manager</p>
+        </header>
       <Taskform addTask={addTask} />
+
       <Tasklist tasks={tasks}
-      updateTask = {updateTask}
-      deleteTask = {deleteTask}/>
-      <Progresstracker />
-      <button>Clear All my Task</button>
+        updateTask={updateTask}
+        deleteTask={deleteTask} />
+      <Progresstracker tasks={tasks} />
+
+      {tasks.length> 0 && (<button onClick={clearTasks} className='clear-btn'>Clear All Tasks</button>)}
     </div>
   )
 }
